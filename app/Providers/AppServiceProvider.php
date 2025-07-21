@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\Activacion;
+use App\Models\Factura;
+use App\Models\Novedad;
+use App\Models\Documento;
+use App\Models\Noticia;
+use Illuminate\Support\ServiceProvider;
+
+use App\Models\Soporte;
+use App\Observers\SoporteObserver;
+use App\Models\Seguimiento;
+use App\Observers\SeguimientoObserver;
+use App\Models\Sugerencia;
+use App\Observers\SugerenciaObserver;
+use Dom\Document;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        Soporte::observe(SoporteObserver::class);
+        Seguimiento::observe(SeguimientoObserver::class);
+        Sugerencia::observe(SugerenciaObserver::class);
+        Novedad::observe(\App\Observers\NovedadObserver::class);
+        Factura::observe(\App\Observers\FacturaObserver::class);
+        Noticia::observe(\App\Observers\NoticiaObserver::class);
+        Documento::observe(\App\Observers\DocumentoObserver::class);
+        Activacion::observe(\App\Observers\ActivacionObserver::class);
+    }
+}

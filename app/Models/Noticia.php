@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+use App\Models\Notificacion;
+
+use Carbon\Carbon;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Noticia extends Model
+{
+    protected $table = 'noticias';
+    use HasFactory;
+    public $timestamps = false;
+
+    protected $fillable = [
+        'contenido',
+        'vistas',
+    ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($noticia) {
+            $noticia->createdAtDate = Carbon::now()->toDateString();
+            $noticia->createdAtTime = Carbon::now()->toDateTimeString();
+            $noticia->vistas = 200;
+        });
+    }
+}

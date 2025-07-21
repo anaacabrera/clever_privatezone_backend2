@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Resources\SoporteResource;
+use Illuminate\Http\Request;
+use App\Services\SoporteService;
+
+class SoporteController extends Controller
+{
+    protected $soporteService;
+
+    public function __construct(SoporteService $soporteService)
+    {
+        $this->soporteService = $soporteService;
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->all();
+        $data['usuario_id'] = auth()->id(); // Asigna el usuario autenticado
+
+        $soporte = $this->soporteService->createSoporte($data);
+
+        return response()->json([
+            'success' => true,
+            'data' => new SoporteResource($soporte),
+            'message' => 'Soporte creado correctamente'
+        ]);
+    }
+}
