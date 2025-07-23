@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
@@ -31,9 +32,7 @@ class NuevaNoticiaEmail extends Mailable
      */
     public function build()
     {
-        if ($this->usuario && $this->usuario->rol && $this->usuario->rol->nombre === 'Admin') {
-            return $this->subject('Nueva noticia')
-                ->view('emails.nueva_noticia');
-        }
+        return $this->subject('Nueva noticia')
+            ->view('emails.nueva_noticia');
     }
 }

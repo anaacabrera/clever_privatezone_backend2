@@ -7,32 +7,39 @@
 </head>
 
 <body style="font-family: Arial, sans-serif; background: #f7f7f7; padding: 30px;">
-    <div style="max-width: 600px; margin: auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #eee; padding: 30px;">
-        {{-- Logo --}}
-        <div style="text-align: center; margin-bottom: 30px;">
-            <img src="{{ asset('images/Logo_CleverBusiness.png') }}" alt="Logo" style="max-width: 180px;">
-        </div>
-
-        {{-- Mensaje principal --}}
-        <h2 style="text-align: center; color: #333;">
-            <strong>Se ha añadido una nueva noticia en la zona privada</strong>
-        </h2>
-
-        <p style="font-size: 16px; color: #333;">
-            El equipo técnico de Cleverbusiness ha respondido a su sugerencia.
-        </p>
-        <p style="font-size: 16px; color: #333; margin-top: 20px;">
-            <strong>Noticia</strong><br>
-            {!! nl2br(e($noticia->contenido)) !!}
-        </p>
-        <a href="{{ url('/home/sugerencias?appId=' . $sugerencia->aplicacion_id)}}" style="color: #007bff; text-decoration: none;">
-            Haga clic aquí para verla en la zona privada.
-        </a>
-        </p>
-        <p style="font-size: 16px; color: #333; margin-top: 20px;">
-            Un saludo cordial
-        </p>
-    </div>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #f7f7f7; padding: 30px;">
+        <tr>
+            <td align="center">
+                <table width="600" cellpadding="0" cellspacing="0" border="0" style="background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #eee; padding: 30px;">
+                    <tr>
+                        <td align="center" style="padding-bottom: 30px;">
+                            <img src="{{ asset('images/Logo_CleverBusiness.png') }}" alt="Logo" width="180" style="display: block;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h2 style="text-align: center; color: #333;">
+                                <strong>Se ha añadido una nueva noticia en la zona privada</strong>
+                            </h2>
+                            <p style="font-size: 16px; color: #333; margin-top: 20px;">
+                                <strong>Noticia</strong><br>
+                                 {!! $noticia->contenido !!}
+                            </p>
+                            <p style="font-size: 16px; color: #333;">
+                                <a href="{{ url('/home/noticias?appId=' . $noticia->aplicacion_id)}}" style="color: #007bff; text-decoration: none;">
+                                    Haga clic aquí para verla en la zona privada.
+                                </a>
+                            </p>
+                            <p style="font-size: 16px; color: #333; margin-top: 20px;">
+                                Un saludo cordial
+                            </p>
+                            @include('emails.firma')
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 
 </html>
