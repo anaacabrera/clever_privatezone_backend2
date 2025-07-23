@@ -37,7 +37,7 @@ class SugerenciaObserver
 
          $usuario = \App\Models\Usuario::with('rol')->find($sugerencia->usuario_id);
 
-        Mail::to('soporte@cleverbsolutions.com')->send(new NuevaSugerenciaEmail($sugerencia, $usuario));
+        Mail::to(env('SOPORTE_EMAIL'))->send(new NuevaSugerenciaEmail($sugerencia, $usuario));
     }
 
     public function updated(Sugerencia $sugerencia)

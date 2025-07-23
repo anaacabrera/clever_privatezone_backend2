@@ -30,7 +30,7 @@ class SeguimientoObserver
         if ($usuario && $usuario->rol && $usuario->rol->nombre === 'Admin') {
             Mail::to($soporte->email)->send(new NuevoSeguimientoEmail($seguimiento, $usuario, $soporte));
         } else {
-            Mail::to('soporte@cleverbsolutions.com')->send(new NuevoSeguimientoEmail($seguimiento, $usuario, $soporte));
+            Mail::to(env('SOPORTE_EMAIL'))->send(new NuevoSeguimientoEmail($seguimiento, $usuario, $soporte));
         }
 
         // ----------- NOTIFICACIONES -----------

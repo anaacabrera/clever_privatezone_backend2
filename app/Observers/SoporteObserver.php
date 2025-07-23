@@ -43,7 +43,7 @@ class SoporteObserver
             // Enviar email
             $usuario = \App\Models\Usuario::with('rol')->find($soporte->usuario_id);
 
-            Mail::to('soporte@cleverbsolutions.com')->send(new NuevoSoporteEmail($soporte, $usuario, 'emails.nuevo_soporte_admin', 'Nuevo soporte'));
+            Mail::to(env('SOPORTE_EMAIL'))->send(new NuevoSoporteEmail($soporte, $usuario, 'emails.nuevo_soporte_admin', 'Nuevo soporte'));
         }
     }
 

@@ -35,7 +35,7 @@ class ActivacionObserver
         // Enviar email
         $usuario = \App\Models\Usuario::with('rol')->find($activacion->usuario_id);
 
-        Mail::to('soporte@cleverbsolutions.com')->send(new NuevaActivacionEmail($activacion, $usuario, 'emails.nueva_activacion_admin', 'Activación excede el número de puestos'));
+        Mail::to(env('SOPORTE_EMAIL'))->send(new NuevaActivacionEmail($activacion, $usuario, 'emails.nueva_activacion_admin', 'Activación excede el número de puestos'));
     }
 
     public function deleting(Activacion $activacion)
