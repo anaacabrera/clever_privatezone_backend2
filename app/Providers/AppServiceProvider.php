@@ -7,6 +7,7 @@ use App\Models\Factura;
 use App\Models\Novedad;
 use App\Models\Documento;
 use App\Models\Noticia;
+use App\Models\Video;
 use Illuminate\Support\ServiceProvider;
 
 use App\Models\Soporte;
@@ -15,6 +16,7 @@ use App\Models\Seguimiento;
 use App\Observers\SeguimientoObserver;
 use App\Models\Sugerencia;
 use App\Observers\SugerenciaObserver;
+use App\Observers\VideoObserver;
 use Dom\Document;
 
 class AppServiceProvider extends ServiceProvider
@@ -40,5 +42,6 @@ class AppServiceProvider extends ServiceProvider
         Noticia::observe(\App\Observers\NoticiaObserver::class);
         Documento::observe(\App\Observers\DocumentoObserver::class);
         Activacion::observe(\App\Observers\ActivacionObserver::class);
+        Video::observe(\App\Observers\VideoObserver::class);
     }
 }
