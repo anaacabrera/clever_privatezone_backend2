@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use App\Helpers\FileHelper;
+use Faker\Core\File;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\DB;
 
@@ -117,12 +118,37 @@ class BaseController extends Controller
                     @unlink($oldFile);
                 }
             }
-            $fileName = FileHelper::saveFile($basePath, 'file', $model, $data);
+            $fileName = FileHelper::saveFile($basePath, 'file', $model, $data, $entity);
             if ($fileName) {
                 $entity->archivo = $fileName;
                 $entity->save();
             }
             Log::info('Archivo guardado');
+        }
+        if ($request->has('ftp')) {
+            $basePaths = static::$basePaths;
+            $basePath = public_path($basePaths[strtolower($model)]);
+            if (!empty($entity->archivo)) {
+                $oldFile = $basePath . DIRECTORY_SEPARATOR . $oldFileName;
+                if (file_exists($oldFile)) {
+                    @unlink($oldFile);
+                }
+            }
+            $originalName = $request->input('archivo');
+            $filePath = $basePath . DIRECTORY_SEPARATOR . $originalName;
+            $newFileName = FileHelper::renameFile($model, $entity, $originalName);
+            $newFilePath = $basePath . DIRECTORY_SEPARATOR . $newFileName;
+
+            // Si el archivo existe, lo renombra
+            if (file_exists($filePath)) {
+                rename($filePath, $newFilePath);
+                $size = filesize($newFilePath);
+                $entity->archivo = $newFileName;
+                $entity->size = $size;
+                $entity->save();
+            } else {
+                Log::warning("Archivo no encontrado en FTP: $filePath");
+            }
         }
     }
 

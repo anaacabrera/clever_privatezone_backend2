@@ -16,7 +16,7 @@ class FileHelper
      * @return string|null
      */
 
-    public static function saveFile($basePath, $inputName = 'file', $model = null, $data)
+    public static function saveFile($basePath, $inputName = 'file', $model = null, $data, $entity)
     {
         if (!is_dir($basePath)) {
             mkdir($basePath, 0775, true);
@@ -26,31 +26,36 @@ class FileHelper
             $file = \Illuminate\Support\Facades\Request::file($inputName);
             $originalName = $file->getClientOriginalName();
 
-            // Renombrado según tipo
-            if ($model === 'video' && !empty($data['aplicaciones'])) {
-                if (is_string($data['aplicaciones'])) {
-                    $aplicaciones = json_decode($data['aplicaciones'], true);
-                }
-                if (isset($aplicaciones[0])) {
-                    $appId = is_array($aplicaciones) && isset($aplicaciones[0]) ? $aplicaciones[0] : null;
-                    $app = \App\Models\Aplicacion::find($appId);
-                    $nombreApp = $app ? strtolower($app->nombre) : 'app';
-                    $fileName = 'vid_' . $data['id'] . '_'. $nombreApp . '_' . $originalName;
-                }
-            } elseif ($model === 'soporte' && !empty($data['id'])) {
-                $fileName = 'sp' . $data['id'] . '_' . $originalName;
-            } elseif ($model === 'seguimiento' && !empty($data['id']) && !empty($data['soporte_id'])) {
-                $fileName = 'sg_' . $data['id'] . '_' . $data['soporte_id'] . '_' . $originalName;
-            } elseif ($model === 'documento' && !empty($data['id'])) {
-                $fileName = 'doc_' . $data['id'] . '_' . $originalName;
-            } else {
-                $fileName = $originalName;
-            }
+            $fileName = self::renameFile($model, $entity, $originalName);
 
             $file->move($basePath, $fileName);
             return $fileName;
         }
 
         return null;
+    }
+
+    public static function renameFile($model, $entity, $originalName)
+    {
+        $fileName = $originalName;
+        if ($model === 'video' && !empty($entity->aplicaciones)) {
+            $aplicaciones = is_string($entity->aplicaciones)
+                ? json_decode($entity->aplicaciones, true)
+                : $entity->aplicaciones;
+            if (isset($aplicaciones[0])) {
+                $app = is_array($aplicaciones[0]) && isset($aplicaciones[0]['id']) ? $aplicaciones[0]['id'] : $aplicaciones[0];
+                $nombreApp = $app ? strtolower($app->nombre) : 'app';
+                $fileName = 'vid_' . $entity->id . '_' . $nombreApp . '_' . $originalName;
+            }
+        } elseif ($model === 'soporte' && !empty($entity->id)) {
+            $fileName = 'sp_' . $entity->id . '_' . $originalName;
+        } elseif ($model === 'seguimiento' && !empty($entity->id) && !empty($entity->soporte_id)) {
+            $fileName = 'seg_' . $entity->id . '_' . $entity->soporte_id . '_' . $originalName;
+        } elseif ($model === 'documento' && !empty($entity->id)) {
+            $fileName = 'doc_' . $entity->id . '_' . $originalName;
+        } else {
+            $fileName = $originalName;
+        }
+        return $fileName;
     }
 }
