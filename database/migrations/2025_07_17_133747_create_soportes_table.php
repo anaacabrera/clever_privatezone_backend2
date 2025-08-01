@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('asunto', 255);
             $table->text('descripcion');
             $table->string('email', 255);
-            $table->boolean('pendingRespuesta')->default(true);
+            $table->boolean('pendingRespuesta')->nullable();
             $table->string('archivo', 255)->nullable();
             $table->unsignedBigInteger('usuario_id');
             $table->unsignedBigInteger('valoracion_id')->nullable();

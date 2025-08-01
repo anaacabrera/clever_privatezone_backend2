@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('passwd');
             $table->string('nombre');
             $table->string('apellido');
-            $table->string('CIF', 50)->unique()->nullable();
+            $table->string('CIF', 50)->nullable();
             $table->string('paisCompany', 100)->nullable();
             $table->string('telefono', 50)->nullable();
             $table->string('direccion')->nullable();
