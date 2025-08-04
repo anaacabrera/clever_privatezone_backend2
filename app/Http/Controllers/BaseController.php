@@ -202,7 +202,7 @@ class BaseController extends Controller
             }
         }
 
-        $data = $query->orderBy('id', 'asc')->get();
+        $data = $query->latest('id')->get();
 
         return $this->handleResponse($data, $model, $request);
     }
