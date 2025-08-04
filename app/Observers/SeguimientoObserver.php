@@ -7,6 +7,7 @@ use App\Models\Usuario;
 use App\Models\Notificacion;
 use App\Mail\NuevoSeguimientoEmail;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class SeguimientoObserver
 {
@@ -28,7 +29,16 @@ class SeguimientoObserver
 
         //Envío de emails
         if ($usuario && $usuario->rol && $usuario->rol->nombre === 'Admin') {
-            Mail::to($soporte->email)->send(new NuevoSeguimientoEmail($seguimiento, $usuario, $soporte));
+            try {
+                if (filter_var($usuario->email, FILTER_VALIDATE_EMAIL)) {
+                    Mail::to($soporte->email)->send(new NuevoSeguimientoEmail($seguimiento, $usuario, $soporte));
+                } else {
+                    Log::warning("Email no válido omitido: {$soporte->email}");
+                }
+            } catch (\Exception $e) {
+                // Registrar error pero continuar con el proceso
+                Log::error("Error al enviar email a {$soporte->email}: {$e->getMessage()}");
+            }
         } else {
             Mail::to(env('SOPORTE_EMAIL'))->send(new NuevoSeguimientoEmail($seguimiento, $usuario, $soporte));
         }

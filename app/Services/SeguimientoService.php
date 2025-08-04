@@ -36,15 +36,6 @@ class SeguimientoService
             $soporte->save();
         }
 
-        // if ($usuario && $usuario->rol && $usuario->rol->nombre === 'Admin') {
-        //     Mail::to($soporte->email)->send(new NuevoSeguimientoEmail($seguimiento, $usuario));
-        // } else {
-        //     Mail::to('anacabrerallorente11@gmail.com')->send(new NuevoSeguimientoEmail($seguimiento, $usuario));
-        // }
-        // Mail::raw('Este es un correo de prueba.', function ($message) {
-        //     $message->to('anacabrerallorente11@gmail.com')
-        //         ->subject('Correo de prueba');
-        // });
         return $seguimiento;
     }
 }

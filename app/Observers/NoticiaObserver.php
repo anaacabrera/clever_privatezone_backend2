@@ -6,6 +6,7 @@ use App\Models\Noticia;
 use App\Models\Notificacion;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\NuevaNoticiaEmail;
+use Illuminate\Support\Facades\Log;
 
 class NoticiaObserver
 {
@@ -26,7 +27,17 @@ class NoticiaObserver
                 'aplicacion_id' => $noticia->aplicacion_id
             ]);
 
-            Mail::to($usuario->email)->send(new NuevaNoticiaEmail($noticia, $usuario));
+             // Enviar email solo si es válido
+            try {
+                if (filter_var($usuario->email, FILTER_VALIDATE_EMAIL)) {
+                    Mail::to($usuario->email)->send(new NuevaNoticiaEmail($noticia, $usuario));
+                } else {
+                    Log::warning("Email no válido omitido: {$usuario->email}");
+                }
+            } catch (\Exception $e) {
+                // Registrar error pero continuar con el proceso
+                Log::error("Error al enviar email a {$usuario->email}: {$e->getMessage()}");
+            }
         }
     }
 

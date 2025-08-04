@@ -6,6 +6,7 @@ use App\Models\Sugerencia;
 use App\Models\Notificacion;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\NuevaSugerenciaEmail;
+use Illuminate\Support\Facades\Log;
 
 class SugerenciaObserver
 {
@@ -35,7 +36,7 @@ class SugerenciaObserver
             }
         }
 
-         $usuario = \App\Models\Usuario::with('rol')->find($sugerencia->usuario_id);
+        $usuario = \App\Models\Usuario::with('rol')->find($sugerencia->usuario_id);
 
         Mail::to(env('SOPORTE_EMAIL'))->send(new NuevaSugerenciaEmail($sugerencia, $usuario));
     }
@@ -57,19 +58,30 @@ class SugerenciaObserver
                     'tipo'          => 'sugerencia',
                     'referencia_id' => $sugerencia->id,
                     'mensaje'       => 'El equipo técnico a respondido a su sugerencia nº' . $sugerencia->id,
-                    'url'           => '/sugerencias' ,
+                    'url'           => '/sugerencias',
                     'leida'         => false,
                     'aplicacion_id' => $sugerencia->aplicacion_id
                 ]);
 
                 $usuarioSugerencia = \App\Models\Usuario::find($sugerencia->usuario_id);
 
-                 Mail::to($usuarioSugerencia->email)->send(new NuevaSugerenciaEmail($sugerencia, $usuario));
+                // Enviar email solo si es válido
+                try {
+                    if (filter_var($usuario->email, FILTER_VALIDATE_EMAIL)) {
+                        Mail::to($usuarioSugerencia->email)->send(new NuevaSugerenciaEmail($sugerencia, $usuario));
+                    } else {
+                        Log::warning("Email no válido omitido: {$usuarioSugerencia->email}");
+                    }
+                } catch (\Exception $e) {
+                    // Registrar error pero continuar con el proceso
+                    Log::error("Error al enviar email a {$usuarioSugerencia->email}: {$e->getMessage()}");
+                }
             }
         }
     }
 
-    public function deleting(Sugerencia $sugerencia) {
+    public function deleting(Sugerencia $sugerencia)
+    {
         Notificacion::where('referencia_id', $sugerencia->id)
             ->delete();
     }
