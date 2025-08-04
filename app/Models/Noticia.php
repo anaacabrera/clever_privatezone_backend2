@@ -26,7 +26,11 @@ class Noticia extends Model
         static::creating(function ($noticia) {
             $noticia->createdAtDate = Carbon::now()->toDateString();
             $noticia->createdAtTime = Carbon::now()->toDateTimeString();
-            $noticia->vistas = 200;
+            
+            // Solo asignar 200 a vistas si no se ha proporcionado un valor
+            if (!isset($noticia->vistas)) {
+                $noticia->vistas = 200;
+            }
         });
     }
 }
