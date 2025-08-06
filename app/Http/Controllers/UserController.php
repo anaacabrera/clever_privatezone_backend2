@@ -44,8 +44,8 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'email' => 'required|email|unique:usuarios,email',
-            'nombre' => 'required|string',
-            'apellido' => 'required|string',
+            'nombre' => 'nullable|string',
+            'apellido' => 'nullable|string',
             'password' => 'required|string|min:8',
             'aplicaciones' => 'array',
             'rol' => 'required|array',
@@ -74,8 +74,8 @@ class UserController extends Controller
         $validated = $request->validate(
             [
                 'email' => 'required|email|unique:usuarios,email,' . $id,
-                'nombre' => 'required|string',
-                'apellido' => 'required|string',
+                'nombre' => 'nullable|string',
+                'apellido' => 'nullable|string',
                 'aplicaciones' => 'array',
                 'password' => 'required|string|min:8',
                 'rol' => 'required|array',
