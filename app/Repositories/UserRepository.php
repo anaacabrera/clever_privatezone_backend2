@@ -59,6 +59,14 @@ class UserRepository
             'activo' => $data['estado'],
             'userName' => $data['username'],
             'rol_id' => isset($data['rol']['id']) ? $data['rol']['id'] : null,
+            'cta_contable' => $data['cta_contable'] ?? null,
+            'telefono' => $data['telefono'] ?? null,
+            'direccion' => $data['direccion'] ?? null,
+            'localidad' => $data['localidad'] ?? null,
+            'provincia' => $data['provincia'] ?? null,
+            'CIF' => $data['CIF'] ?? null,
+            'CP' => $data['CP'] ?? null,
+            'paisCompany' => $data['paisCompany'] ?? null,
         ];
         if (!empty($data['password'])) {
             if ($data['password'] !== $usuario->passwd) {

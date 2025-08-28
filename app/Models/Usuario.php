@@ -40,7 +40,8 @@ class Usuario extends Authenticatable
         'CIF',
         'CP',
         'direccion',
-        'paisCompany'
+        'paisCompany',
+        'cta_contable'
     ];
 
     public function aplicaciones()
