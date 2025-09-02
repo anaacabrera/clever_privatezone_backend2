@@ -144,7 +144,9 @@ class BaseController extends Controller
                 rename($filePath, $newFilePath);
                 $size = filesize($newFilePath);
                 $entity->archivo = $newFileName;
-                $entity->size = $size;
+                if (property_exists($entity, 'size')) {
+                    $entity->size = $size;
+                }
                 $entity->save();
             } else {
                 Log::warning("Archivo no encontrado en FTP: $filePath");
