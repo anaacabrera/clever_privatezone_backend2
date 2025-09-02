@@ -17,15 +17,17 @@ use App\Http\Controllers\FacturaController;
 */
 
 // Ruta para obtener el usuario autenticado
-Route::middleware(['auth:sanctum', 'check.token.expiry'])->get('/user', function (Request $request) {
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
 // Rutas públicas
 Route::post('login', [UserController::class, 'login']);
+Route::middleware('auth:sanctum')->post('logout', [UserController::class, 'logout']);
 
-// Rutas protegidas por autenticación y expiración de token
-Route::middleware(['auth:sanctum', 'check.token.expiry'])->group(function () {
+// Rutas protegidas por autenticación
+Route::middleware('auth:sanctum')->group(function () {
+
     // CRUD genérico para cualquier modelo
     Route::prefix('data')->group(function () {
         Route::get('{model}', [BaseController::class, 'index']);      // Listar todos
@@ -38,7 +40,6 @@ Route::middleware(['auth:sanctum', 'check.token.expiry'])->group(function () {
     // Usuario
     Route::post('usuario/create-user', [UserController::class, 'store']);
     Route::put('usuario/update-user/{id}', [UserController::class, 'update']);
-    Route::post('logout', [UserController::class, 'logout']);
 
     // Activaciones
     Route::get('activaciones/total', [ActivacionController::class, 'getActivacionesPorUsuario']);
@@ -67,7 +68,10 @@ Route::middleware(['auth:sanctum', 'check.token.expiry'])->group(function () {
 
     //Sugerencias
     Route::post('sugerencia/create-sugerencia', [SugerenciaController::class, 'store']);
-    Route::put('sugerencia/update-sugerencia/{id}/votar', [SugerenciaController::class, 'votar']);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::put('sugerencia/update-sugerencia/{id}/votar', [SugerenciaController::class, 'votar']);
+    });
 
     // Descargar archivos
     Route::get('/{model}/{id}/download', [BaseController::class, 'download']);
