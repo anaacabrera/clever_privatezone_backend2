@@ -202,7 +202,13 @@ class BaseController extends Controller
             }
         }
 
-        $data = $query->latest('id')->get();
+        if ($model === 'documento' && Schema::hasColumn($query->getModel()->getTable(), 'fecha_documento')) {
+            $data = $query->orderByDesc('fecha_documento')->get();
+        } elseif (Schema::hasColumn($query->getModel()->getTable(), 'createdAtDate')) {
+            $data = $query->orderByDesc('createdAtDate')->get();
+        } else {
+            $data = $query->orderByDesc('id')->get();
+        }
 
         return $this->handleResponse($data, $model, $request);
     }
