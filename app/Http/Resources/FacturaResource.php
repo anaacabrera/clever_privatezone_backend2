@@ -30,6 +30,7 @@ class FacturaResource extends JsonResource
             "usuario" => [
                 'id' => $this->usuario->id,
                 'nombre' => trim(($this->usuario->nombre ?? '') . ' ' . ($this->usuario->apellido ?? '')),
+                'userName' => $this->usuario->userName,
             ],
         ];
     }
