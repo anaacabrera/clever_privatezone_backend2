@@ -314,4 +314,23 @@ class BaseController extends Controller
 
         return Response::download($filePath, $fileName);
     }
+
+    public function getDirectory(Request $request)
+    {
+        $model = $request->query('model');
+
+        if ($model) {
+            switch (strtolower($model)) {
+                case 'video':
+                    $absPath = public_path(static::$basePaths['video']);
+                    return response()->json(['path' => $absPath]);
+                case 'documento':
+                    $absPath = public_path(static::$basePaths['documento']);
+                    return response()->json(['path' => $absPath]);
+                default:
+                    return response()->json(['error' => 'Modelo no válido'], 400);
+            }
+        }
+
+    }
 }
