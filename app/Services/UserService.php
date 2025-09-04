@@ -75,7 +75,11 @@ class UserService
 
         // 3. Login correcto (tanto para bcrypt como para legacy)
         Auth::login($usuario);
-        $token = $usuario->createToken('token')->plainTextToken;
+        $tokenResult = $usuario->createToken('token');
+        $token = $tokenResult->plainTextToken;
+        $tokenModel = $tokenResult->accessToken;
+        $tokenModel->expires_at = now()->addHours(3);
+        $tokenModel->save();
 
         return [
             'success' => true,
