@@ -34,10 +34,9 @@ class UserController extends Controller
         return response()->json($response, 401);
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
-        Auth::logout();
-        return response()->json(['message' => 'Logout exitoso']);
+        return $this->userService->logout($request);
     }
 
     public function store(Request $request)
