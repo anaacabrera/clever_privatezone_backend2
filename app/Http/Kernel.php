@@ -67,6 +67,6 @@ class Kernel extends HttpKernel
     ];
 
     protected $routeMiddleware = [
-        'check.token.expiry' => \App\Http\Middleware\CheckTokenExpiry::class,
+        'check.token.expiry' => \App\Http\Middleware\CheckTokenExpired::class,
     ];
 }

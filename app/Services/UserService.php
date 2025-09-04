@@ -78,7 +78,7 @@ class UserService
         $tokenResult = $usuario->createToken('token');
         $token = $tokenResult->plainTextToken;
         $tokenModel = $tokenResult->accessToken;
-        $tokenModel->expires_at = now()->addHours(2);
+        $tokenModel->expires_at = now()->addHours(3);
         $tokenModel->save();
 
         return [
