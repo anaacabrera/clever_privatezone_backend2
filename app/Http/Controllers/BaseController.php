@@ -322,15 +322,14 @@ class BaseController extends Controller
         if ($model) {
             switch (strtolower($model)) {
                 case 'video':
-                    $absPath = public_path(static::$basePaths['video']);
-                    return response()->json(['path' => $absPath]);
+                    $webPath = '/www/clever_privatezone_backend/public/' . static::$basePaths['video'];
+                    return response($webPath);
                 case 'documento':
-                    $absPath = public_path(static::$basePaths['documento']);
-                    return response()->json(['path' => $absPath]);
+                    $webPath = '/www/clever_privatezone_backend/public/' . static::$basePaths['documento'];
+                    return response($webPath);
                 default:
                     return response()->json(['error' => 'Modelo no válido'], 400);
             }
         }
-
     }
 }
