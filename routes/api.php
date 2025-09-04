@@ -75,4 +75,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Descargar archivos
     Route::get('/{model}/{id}/download', [BaseController::class, 'download']);
+
+    // Obtener estructura de directorios
+    Route::get('/get-directory', [BaseController::class, 'getDirectory']);
 });
