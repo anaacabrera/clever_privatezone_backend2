@@ -18,7 +18,7 @@ class CheckTokenExpired
         $token = $request->user()?->currentAccessToken();
         if ($token && $token->expires_at && $token->expires_at->isPast()) {
             $token->delete();
-            return response()->json(['message' => 'Token expirado. Por favor, inicia sesión de nuevo.'], 401);
+            return response()->json(['message' => 'Token expirado. Por favor, inicia sesión de nuevo.'], 419);
         }
         return $next($request);
     }
