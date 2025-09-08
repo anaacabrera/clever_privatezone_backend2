@@ -1,11 +1,10 @@
 <?php
-use Laravel\Sanctum\TransientToken;
-
-
+namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Laravel\Sanctum\TransientToken;
 
 class CheckTokenExpired
 {
@@ -14,7 +13,7 @@ class CheckTokenExpired
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle($request, \Closure $next)
+    public function handle($request, Closure $next)
     {
         $token = $request->user()?->currentAccessToken();
         // Expiración por inactividad solo para tokens persistentes
