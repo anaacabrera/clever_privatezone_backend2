@@ -1,6 +1,7 @@
 <?php
+use Laravel\Sanctum\TransientToken;
 
-namespace App\Http\Middleware;
+
 
 use Closure;
 use Illuminate\Http\Request;
@@ -16,8 +17,8 @@ class CheckTokenExpired
     public function handle($request, \Closure $next)
     {
         $token = $request->user()?->currentAccessToken();
-        // Expiración por inactividad
-        if ($token && $token->last_used_at) {
+        // Expiración por inactividad solo para tokens persistentes
+        if ($token && !($token instanceof TransientToken) && $token->last_used_at) {
             $idleLimit = now()->subHours(2); // Cambia el valor según tu necesidad
             if ($token->last_used_at < $idleLimit) {
                 $token->delete();
