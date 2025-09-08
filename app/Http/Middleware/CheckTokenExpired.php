@@ -16,12 +16,7 @@ class CheckTokenExpired
     public function handle($request, \Closure $next)
     {
         $token = $request->user()?->currentAccessToken();
-        // Expiración por tiempo fijo
-        if ($token && $token->expires_at && $token->expires_at->isPast()) {
-            $token->delete();
-            return response()->json(['message' => 'Token expirado. Por favor, inicia sesión de nuevo.'], 419);
-        }
-        // Expiración por inactividad (ejemplo: 30 minutos)
+        // Expiración por inactividad
         if ($token && $token->last_used_at) {
             $idleLimit = now()->subHours(2); // Cambia el valor según tu necesidad
             if ($token->last_used_at < $idleLimit) {
