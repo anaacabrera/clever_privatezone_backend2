@@ -26,7 +26,7 @@ Route::post('login', [UserController::class, 'login']);
 Route::middleware('auth:sanctum')->post('logout', [UserController::class, 'logout']);
 
 // Rutas protegidas por autenticación
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'check.token.expiry'])->group(function () {
 
     // CRUD genérico para cualquier modelo
     Route::prefix('data')->group(function () {
@@ -69,9 +69,7 @@ Route::middleware('auth:sanctum')->group(function () {
     //Sugerencias
     Route::post('sugerencia/create-sugerencia', [SugerenciaController::class, 'store']);
 
-    Route::middleware('auth:sanctum')->group(function () {
         Route::put('sugerencia/update-sugerencia/{id}/votar', [SugerenciaController::class, 'votar']);
-    });
 
     // Descargar archivos
     Route::get('/{model}/{id}/download', [BaseController::class, 'download']);
