@@ -23,6 +23,7 @@ Route::middleware(['auth:sanctum', 'check.token.expiry'])->get('/user', function
 
 // Rutas públicas
 Route::post('login', [UserController::class, 'login']);
+Route::middleware('auth:sanctum')->post('logout', [UserController::class, 'logout']);
 
 // Rutas protegidas por autenticación y expiración de token
 Route::middleware(['auth:sanctum', 'check.token.expiry'])->group(function () {
