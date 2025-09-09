@@ -77,9 +77,7 @@ class UserService
         Auth::login($usuario);
         $tokenResult = $usuario->createToken('token');
         $token = $tokenResult->plainTextToken;
-        $tokenModel = $tokenResult->accessToken;
-        $tokenModel->expires_at = now()->addHours(8);
-        $tokenModel->save();
+        // Ya no se asigna expires_at, solo se usará la expiración por inactividad
 
         return [
             'success' => true,
