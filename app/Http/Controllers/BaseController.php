@@ -312,7 +312,11 @@ class BaseController extends Controller
             return response()->json(['error' => 'Archivo no encontrado en el servidor.'], 404);
         }
 
-        return Response::download($filePath, $fileName);
+        return Response::download($filePath, $fileName, [
+            'Content-Type' => 'application/octet-stream',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function getDirectory(Request $request)
