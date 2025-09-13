@@ -22,6 +22,11 @@ class Seguimiento extends Model
         'usuario_id'
     ];
 
+    public static function withRelations()
+    {
+        return ['usuario.rol'];
+    }
+
     // Relación: Un seguimiento pertenece a un soporte
     public function soporte()
     {
