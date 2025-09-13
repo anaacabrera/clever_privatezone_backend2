@@ -14,6 +14,7 @@ class SeguimientoResource extends JsonResource
             'comentario' => $this->comentario,
             'archivo' => $this->archivo,
             'usuario_id' => $this->usuario_id,
+            'is_admin' => $this->usuario && method_exists($this->usuario, 'isAdmin') ? $this->usuario->isAdmin() : false,
             "fecha" => Carbon::createFromFormat('Y-m-d', $this->createdAtDate)->format('d/m/Y'),
             "hora" => Carbon::createFromFormat('H:i:s', $this->createdAtTime)->format('H:i'),
             "url" => $this->archivo
