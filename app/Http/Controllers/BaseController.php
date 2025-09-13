@@ -144,7 +144,7 @@ class BaseController extends Controller
                 rename($filePath, $newFilePath);
                 $size = filesize($newFilePath);
                 $entity->archivo = $newFileName;
-                if (property_exists($entity, 'size')) {
+                if (Schema::hasColumn($entity->getTable(), 'size')) {
                     $entity->size = $size;
                 }
                 $entity->save();
