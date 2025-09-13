@@ -78,7 +78,7 @@ class Usuario extends Authenticatable
 
     public function isAdmin()
     {
-        return $this->rol && $this->rol->nombre === 'admin';
+        return $this->rol && $this->rol->nombre === 'Admin';
     }
 
     public function votosSugerencias()
