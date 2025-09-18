@@ -92,7 +92,7 @@ class Soporte extends Model
         static::creating(function ($soporte) {
             $soporte->createdAtDate = Carbon::now()->toDateString();
             $soporte->createdAtTime = Carbon::now()->toDateTimeString();
-            $soporte->valoracion_id = 2;
+            $soporte->valoracion_id = 4;
             $soporte->estado = 1;
         });
     }
