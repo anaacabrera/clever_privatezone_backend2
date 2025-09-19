@@ -8,6 +8,7 @@ use App\Models\Notificacion;
 use App\Mail\NuevoSeguimientoEmail;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\File;
 
 class SeguimientoObserver
 {
@@ -78,6 +79,19 @@ class SeguimientoObserver
                         'aplicacion_id' => $soporte ? $soporte->aplicacion_id : null
                     ]);
                 }
+            }
+        }
+    }
+
+    public function deleting(Seguimiento $seguimiento)
+    {
+        Notificacion::where('referencia_id', $seguimiento->id)
+            ->delete();
+            
+        if ($seguimiento->archivo) {
+            $ruta = public_path('Biblioteca/adjuntos/' . $seguimiento->archivo);
+            if (File::exists($ruta)) {
+                File::delete($ruta);
             }
         }
     }

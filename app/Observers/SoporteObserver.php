@@ -8,6 +8,7 @@ use App\Models\Email;
 use App\Models\Notificacion;
 use App\Mail\NuevoSoporteEmail;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\File;
 
 class SoporteObserver
 {
@@ -59,6 +60,12 @@ class SoporteObserver
     {
         Notificacion::where('referencia_id', $soporte->id)
             ->delete();
+        if ($soporte->archivo) {
+            $ruta = public_path('Biblioteca/adjuntos/' . $soporte->archivo);
+            if (File::exists($ruta)) {
+                File::delete($ruta);
+            }
+        }
     }
 
     private function checkAndCreateEmail(Usuario $usuario, Soporte $soporte)
