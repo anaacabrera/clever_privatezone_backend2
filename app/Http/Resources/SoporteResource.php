@@ -36,7 +36,7 @@ class SoporteResource extends JsonResource
 
         return [
             "id" => $this->id,
-            "fecha" => Carbon::createFromFormat('Y-m-d', $this->createdAtDate)->format('d/m/Y'),
+            "fecha" => Carbon::createFromFormat('Y-m-d', $this->createdAtDate)->format('d/m/Y') . ' ' . Carbon::createFromFormat('H:i:s', $this->createdAtTime)->format('H:i'),
             "asunto" => $this->asunto,
             "descripcion" => $this->descripcion,
             "email" => $this->email,
