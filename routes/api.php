@@ -9,6 +9,7 @@ use App\Http\Controllers\VideoController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\SugerenciaController;
 use App\Http\Controllers\FacturaController;
+use App\Http\Controllers\ChatController;
 
 /*
 |--------------------------------------------------------------------------
@@ -69,11 +70,13 @@ Route::middleware(['auth:sanctum', 'check.token.expiry'])->group(function () {
     //Sugerencias
     Route::post('sugerencia/create-sugerencia', [SugerenciaController::class, 'store']);
 
-        Route::put('sugerencia/update-sugerencia/{id}/votar', [SugerenciaController::class, 'votar']);
+    Route::put('sugerencia/update-sugerencia/{id}/votar', [SugerenciaController::class, 'votar']);
 
     // Descargar archivos
     Route::get('/{model}/{id}/download', [BaseController::class, 'download']);
 
     // Obtener estructura de directorios
     Route::get('/get-directory', [BaseController::class, 'getDirectory']);
+
+    Route::post('assistant/ask', [\App\Http\Controllers\AssistantController::class, 'ask']);
 });
