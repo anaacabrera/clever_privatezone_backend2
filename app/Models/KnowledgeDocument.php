@@ -67,17 +67,18 @@ class KnowledgeDocument extends Model
         $queryEmbedding = $resp->json()['data'][0]['embedding'] ?? null;
         if (!$queryEmbedding) return collect([]);
 
-        // Recuperar chunks con embedding
-        $chunks = \App\Models\DocumentChunk::whereNotNull('embedding')->get();
-
+        // 🔥 CAMBIO: Procesar chunks en lotes para evitar out of memory
         $scored = [];
-        foreach ($chunks as $chunk) {
-            $score = self::cosineSimilarity($queryEmbedding, $chunk->embedding);
-            $scored[] = [
-                'chunk' => $chunk,
-                'score' => $score
-            ];
-        }
+        \App\Models\DocumentChunk::whereNotNull('embedding')
+            ->chunk(100, function ($chunks) use ($queryEmbedding, &$scored) {
+                foreach ($chunks as $chunk) {
+                    $score = self::cosineSimilarity($queryEmbedding, $chunk->embedding);
+                    $scored[] = [
+                        'chunk' => $chunk,
+                        'score' => $score
+                    ];
+                }
+            });
 
         // Ordenar por relevancia
         usort($scored, fn($a, $b) => $b['score'] <=> $a['score']);
@@ -94,7 +95,7 @@ class KnowledgeDocument extends Model
             'chunks' => $resultChunks
         ];
     }
-    
+
     private static function cosineSimilarity(array $vecA, array $vecB)
     {
         $dot = 0.0;
