@@ -27,7 +27,7 @@ Route::post('login', [UserController::class, 'login']);
 Route::middleware('auth:sanctum')->post('logout', [UserController::class, 'logout']);
 
 // Rutas protegidas por autenticación
-Route::middleware(['auth:sanctum', 'check.token.expiry'])->group(function () {
+Route::middleware(['auth:sanctum'])->group(function () {
 
     // CRUD genérico para cualquier modelo
     Route::prefix('data')->group(function () {
@@ -79,4 +79,6 @@ Route::middleware(['auth:sanctum', 'check.token.expiry'])->group(function () {
     Route::get('/get-directory', [BaseController::class, 'getDirectory']);
 
     Route::post('assistant/ask', [\App\Http\Controllers\AssistantController::class, 'ask']);
+
+    Route::get('user/check', [UserController::class, 'check']);
 });

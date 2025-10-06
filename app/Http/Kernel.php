@@ -66,7 +66,4 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
     ];
 
-    protected $routeMiddleware = [
-        'check.token.expiry' => \App\Http\Middleware\CheckTokenExpired::class,
-    ];
 }

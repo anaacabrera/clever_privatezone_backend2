@@ -16,8 +16,8 @@ use App\Models\Seguimiento;
 use App\Observers\SeguimientoObserver;
 use App\Models\Sugerencia;
 use App\Observers\SugerenciaObserver;
-use App\Observers\VideoObserver;
-use Dom\Document;
+use Laravel\Sanctum\PersonalAccessToken;
+use Laravel\Sanctum\Sanctum;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -43,5 +43,16 @@ class AppServiceProvider extends ServiceProvider
         Documento::observe(\App\Observers\DocumentoObserver::class);
         Activacion::observe(\App\Observers\ActivacionObserver::class);
         Video::observe(\App\Observers\VideoObserver::class);
+
+        Sanctum::authenticateAccessTokensUsing(
+            static function (PersonalAccessToken $accessToken, bool $is_valid) {
+                $minutes = 300; // Sesión expira en 5 horas 
+                if (!$accessToken->last_used_at) {
+                    return $is_valid && $accessToken->created_at->gt(now()->subMinutes($minutes));
+                }
+
+                return $is_valid && $accessToken->last_used_at->gt(now()->subMinutes($minutes));
+            }
+        );
     }
 }

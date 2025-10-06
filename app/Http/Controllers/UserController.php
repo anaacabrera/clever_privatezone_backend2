@@ -113,4 +113,12 @@ class UserController extends Controller
             'usuario' => new UsuarioResource($usuario),
         ]);
     }
+
+    public function check()
+    {
+        $user = auth()->user();
+        $user->logged = true;
+
+        return response()->json($user, 200);
+    }
 }
