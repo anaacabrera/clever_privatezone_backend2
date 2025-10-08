@@ -24,6 +24,7 @@ class NovedadResource extends JsonResource
             "notificar" => $this->notificar,
             "aplicacion_id" => $this->aplicacion ? $this->aplicacion->id : null,
             "aplicacion" => $this->aplicacion ? $this->aplicacion->nombre : null,
+            "fecha_novedad" => $this->fecha_novedad ? Carbon::createFromFormat('Y-m-d', $this->fecha_novedad)->format('d/m/Y') : null,
         ];
     }
 }

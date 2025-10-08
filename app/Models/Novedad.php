@@ -13,7 +13,7 @@ class Novedad extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'titulo', 'descripcion', 'aplicacion_id', 'destacada', 'notificar', 'createdAtDate', 'createdAtTime'
+        'titulo', 'descripcion', 'fecha_novedad', 'aplicacion_id', 'destacada', 'notificar', 'createdAtDate', 'createdAtTime'
     ];
 
     public static function withRelations()
