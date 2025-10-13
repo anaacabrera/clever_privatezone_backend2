@@ -58,6 +58,24 @@ class SoporteObserver
 
     public function deleting(Soporte $soporte)
     {
+        $seguimientosIds = $soporte->seguimientos()->pluck('id');
+        
+        if ($seguimientosIds->isNotEmpty()) {
+            // Borrar notificaciones de seguimientos
+            Notificacion::whereIn('referencia_id', $seguimientosIds)
+                ->where('tipo', 'seguimiento')
+                ->delete();
+                
+            // Borrar archivos adjuntos de seguimientos
+            $seguimientos = $soporte->seguimientos()->whereNotNull('archivo')->get();
+            foreach ($seguimientos as $seguimiento) {
+                $ruta = public_path('Biblioteca/adjuntos/' . $seguimiento->archivo);
+                if (File::exists($ruta)) {
+                    File::delete($ruta);
+                }
+            }
+        }
+        
         Notificacion::where('referencia_id', $soporte->id)
             ->delete();
         if ($soporte->archivo) {
