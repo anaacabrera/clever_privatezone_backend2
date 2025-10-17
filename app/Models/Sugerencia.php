@@ -25,6 +25,7 @@ class Sugerencia extends Model
         'usuario_id',
         'comentario',
         'isSolved',
+        'aplicacion_id',
     ];
 
     protected static $fieldMap = [
@@ -71,7 +72,6 @@ class Sugerencia extends Model
             $sugerencia->createdAtDate = Carbon::now()->toDateString();
             $sugerencia->createdAtTime = Carbon::now()->toDateTimeString();
             $sugerencia->isSolved = 0;
-            $sugerencia->aplicacion_id = 2;
         });
 
     }
