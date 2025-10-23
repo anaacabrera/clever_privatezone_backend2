@@ -167,7 +167,7 @@ class BaseController extends Controller
 
         foreach ($filters as $key => $value) {
             if ($key == 'usuario_id') {
-                $value = auth()->id();
+                $value = $value ?: auth()->id();
             }
             // Filtro por grupo para documentos
             if ($key == 'grupos_id') {
