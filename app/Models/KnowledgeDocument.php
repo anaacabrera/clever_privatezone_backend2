@@ -67,9 +67,25 @@ class KnowledgeDocument extends Model
         $queryEmbedding = $resp->json()['data'][0]['embedding'] ?? null;
         if (!$queryEmbedding) return collect([]);
 
-        // 🔥 CAMBIO: Procesar chunks en lotes para evitar out of memory
+        // 1. Buscar los KnowledgeDocument más relevantes
+        $docScored = [];
+        self::whereNotNull('embedding')->chunk(50, function ($docs) use ($queryEmbedding, &$docScored) {
+            foreach ($docs as $doc) {
+                $score = self::cosineSimilarity($queryEmbedding, $doc->embedding);
+                $docScored[] = [
+                    'doc' => $doc,
+                    'score' => $score
+                ];
+            }
+        });
+        usort($docScored, fn($a, $b) => $b['score'] <=> $a['score']);
+        $topDocs = array_slice($docScored, 0, 5); // puedes ajustar el número de documentos
+        $topDocIds = array_map(fn($d) => $d['doc']->id, $topDocs);
+
+        // 2. Buscar solo en los DocumentChunk relacionados con los documentos relevantes
         $scored = [];
         \App\Models\DocumentChunk::whereNotNull('embedding')
+            ->whereIn('knowledge_document_id', $topDocIds)
             ->chunk(100, function ($chunks) use ($queryEmbedding, &$scored) {
                 foreach ($chunks as $chunk) {
                     $score = self::cosineSimilarity($queryEmbedding, $chunk->embedding);
@@ -79,14 +95,8 @@ class KnowledgeDocument extends Model
                     ];
                 }
             });
-
-        // Ordenar por relevancia
         usort($scored, fn($a, $b) => $b['score'] <=> $a['score']);
-
-        // Tomar los chunks más relevantes
         $topChunks = array_slice($scored, 0, $limit);
-
-        // Devolver chunks + documentos relacionados
         $resultChunks = collect($topChunks)->map(fn($c) => $c['chunk']);
         $docIds = $resultChunks->pluck('knowledge_document_id')->unique()->toArray();
 
