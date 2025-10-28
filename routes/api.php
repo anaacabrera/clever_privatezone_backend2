@@ -10,6 +10,7 @@ use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\SugerenciaController;
 use App\Http\Controllers\FacturaController;
 use App\Http\Controllers\ChatController;
+use App\Http\Controllers\UsuarioVideoVistoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -49,6 +50,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     // Videos
     Route::post('video/create-video', [VideoController::class, 'store']);
     Route::post('video/update-video/{id}', [VideoController::class, 'update']);
+    Route::delete('usuario_video_visto/{id}', [UsuarioVideoVistoController::class, 'eliminarPorVideo']);
 
     // Categorías
     Route::post('categoria/create-categoria', [CategoriaController::class, 'store']);

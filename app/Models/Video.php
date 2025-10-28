@@ -44,6 +44,12 @@ class Video extends Model
         return $this->belongsTo(Categoria::class, 'categoria_id');
     }
 
+    public function espectadores()
+{
+    return $this->belongsToMany(Usuario::class, 'usuario_video_visto', 'video_id', 'usuario_id')
+                ->withTimestamps();
+}
+
     protected static function boot()
     {
         parent::boot();

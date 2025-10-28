@@ -15,6 +15,8 @@ class VideoResource extends JsonResource
      */
     public function toArray($request)
     {
+        $userId = auth()->id();
+        
         return [
             "id" => $this->id,
             "fecha" => Carbon::createFromFormat('Y-m-d', $this->createdAtDate)->format('d/m/Y'),
@@ -22,6 +24,7 @@ class VideoResource extends JsonResource
             "titulo" => $this->titulo,
             "codigo" => $this->codigo,
             "aplicaciones" => $this->aplicaciones->pluck('id'),
+            "visto" => $userId ? $this->espectadores->contains($userId) : false,
              "url" => $this->archivo
                 ? asset('Biblioteca/videos/' . $this->archivo)
                 : null,

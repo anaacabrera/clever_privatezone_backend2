@@ -86,6 +86,12 @@ class Usuario extends Authenticatable
         return $this->belongsToMany(Sugerencia::class, 'votos', 'usuario_id', 'sugerencia_id');
     }
 
+    public function videosVistos()
+{
+    return $this->belongsToMany(Video::class, 'usuario_video_visto', 'usuario_id', 'video_id')
+                ->withTimestamps();
+}
+
     protected static $fieldMap = [
         'username' => 'userName',
         'password' => 'password',
