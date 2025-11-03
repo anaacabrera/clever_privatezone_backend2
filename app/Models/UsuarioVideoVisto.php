@@ -20,4 +20,14 @@ class UsuarioVideoVisto extends Model
     {
         return self::where('video_id', $videoId)->delete();
     }
+
+    public function usuario()
+    {
+        return $this->belongsTo(Usuario::class, 'usuario_id');
+    }
+
+    public function video()
+    {
+        return $this->belongsTo(Video::class, 'video_id');
+    }
 }
