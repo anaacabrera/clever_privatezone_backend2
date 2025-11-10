@@ -27,6 +27,7 @@ class UserRepository
             'activo' => $data['estado'],
             'userName' => $data['username'],
             'rol_id' => isset($data['rol']['id']) ? $data['rol']['id'] : null,
+            'cta_contable' => $data['cta_contable'],
         ]);
 
         if (isset($data['aplicaciones'])) {
@@ -59,7 +60,6 @@ class UserRepository
             'activo' => $data['estado'],
             'userName' => $data['username'],
             'rol_id' => isset($data['rol']['id']) ? $data['rol']['id'] : null,
-            'cta_contable' => $data['cta_contable'] ?? null,
             'telefono' => $data['telefono'] ?? null,
             'direccion' => $data['direccion'] ?? null,
             'localidad' => $data['localidad'] ?? null,
@@ -67,11 +67,16 @@ class UserRepository
             'CIF' => $data['CIF'] ?? null,
             'CP' => $data['CP'] ?? null,
             'paisCompany' => $data['paisCompany'] ?? null,
+            'clave_admin' => $data['clave_admin'] ?? null,
         ];
         if (!empty($data['password'])) {
             if ($data['password'] !== $usuario->passwd) {
                 $updateData['passwd'] = Hash::make($data['password']);
             }
+        }
+
+        if (array_key_exists('cta_contable', $data)) {
+            $updateData['cta_contable'] = $data['cta_contable'];
         }
 
         $usuario->update($updateData);

@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Resources\UsuarioResource;
+use App\Models\Usuario;
 use App\Services\UserService;
-use Illuminate\Support\Facades\Auth;
+use App\Mail\ClaveAdminEmail;
+use Illuminate\Support\Facades\Mail;
 
 class UserController extends Controller
 {
@@ -52,7 +54,7 @@ class UserController extends Controller
             'estado' => 'required|boolean',
             'username' => 'required|string',
             'grupos' => 'array',
-            'cta_contable' => 'nullable|string',
+            'cta_contable' => 'required|string',
             'telefono' => 'nullable|string',
             'direccion' => 'nullable|string',
             'localidad' => 'nullable|string',
@@ -97,6 +99,7 @@ class UserController extends Controller
                 'CIF' => 'nullable|string',
                 'CP' => 'nullable|string',
                 'paisCompany' => 'nullable|string',
+                'clave_admin' => 'nullable|string',
             ],
             [
                 'email.unique' => 'El correo electrónico ya está registrado.',
@@ -120,5 +123,54 @@ class UserController extends Controller
         $user->logged = true;
 
         return response()->json($user, 200);
+    }
+
+
+    public function validarClaveAdmin(Request $request)
+    {
+        $pin = $request->input('pin');
+        $userId = $request->userId;
+        $usuario = Usuario::find($userId);
+
+        if (!$usuario) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Usuario no encontrado.'
+            ], 404);
+        }
+
+        $claveAdmin = $usuario->clave_admin;
+
+        if ($claveAdmin === $pin) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Clave correcta.'
+            ]);
+        } else {
+            return response()->json([
+                'success' => false,
+                'message' => 'Clave incorrecta.'
+            ]);
+        }
+    }
+
+    public function enviarClaveAdmin(Request $request)
+    {
+        $userId = $request->userId;
+        $usuario = \App\Models\Usuario::find($userId);
+
+        if (!$usuario) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Usuario no encontrado.'
+            ], 404);
+        }
+
+        Mail::to($usuario->email)->send(new ClaveAdminEmail($usuario));
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Clave enviada correctamente al email del usuario.'
+        ]);
     }
 }

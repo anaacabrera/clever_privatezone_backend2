@@ -41,7 +41,8 @@ class Usuario extends Authenticatable
         'CP',
         'direccion',
         'paisCompany',
-        'cta_contable'
+        'cta_contable',
+        'clave_admin',
     ];
 
     public function aplicaciones()
@@ -129,6 +130,7 @@ class Usuario extends Authenticatable
             // Asignar la fecha actual cuando se crea el usuario
             $usuario->createdAtDate = Carbon::now()->toDateString();
             $usuario->createdAtTime = Carbon::now()->toDateTimeString();
+            $usuario->clave_admin = 'Admin1234';
 
             // // Encriptar la contraseña antes de guardarla
             // if ($usuario->password) {

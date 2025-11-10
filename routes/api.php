@@ -42,6 +42,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
     // Usuario
     Route::post('usuario/create-user', [UserController::class, 'store']);
     Route::put('usuario/update-user/{id}', [UserController::class, 'update']);
+    Route::post('usuario/validar-clave-admin', [UserController::class, 'validarClaveAdmin']);
+    Route::post('usuario/enviar-clave-admin', [UserController::class, 'enviarClaveAdmin']);
 
     // Activaciones
     Route::get('activaciones/total', [ActivacionController::class, 'getActivacionesPorUsuario']);

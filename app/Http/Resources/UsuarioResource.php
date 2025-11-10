@@ -23,6 +23,7 @@ class UsuarioResource extends JsonResource
             "username" => $this->userName,
             'password' => $this->passwd,
             'cta_contable' => $this->cta_contable,
+            'clave_admin' => $this->clave_admin,
             'rol' => $this->rol ? [
                 'id' => $this->rol->id,
                 'nombre' => $this->rol->nombre,
