@@ -28,4 +28,21 @@ class SoporteController extends Controller
             'message' => 'Soporte creado correctamente'
         ]);
     }
+
+     public function cerrarAnterioresAFecha(Request $request)
+    {
+        $request->validate([
+            'fecha_corte' => 'required|date',
+        ]);
+
+        $total = $this->soporteService->cerrarSoportesAnterioresAFecha(
+            $request->input('fecha_corte')
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => "Soportes cerrados correctamente",
+            'total_cerrados' => $total
+        ]);
+    }
 }

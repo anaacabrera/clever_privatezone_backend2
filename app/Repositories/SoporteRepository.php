@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Repositories;
 
 use App\Models\Soporte;
@@ -35,5 +36,12 @@ class SoporteRepository
         if ($ticket) {
             $ticket->delete();
         }
+    }
+
+    public function cerrarAnterioresAFecha($fecha)
+    {
+        // Se asume que la columna de fecha es createdAtDate y que el estado cerrado es 0
+        return \App\Models\Soporte::where('createdAtDate', '<', $fecha)
+            ->update(['estado' => 0]);
     }
 }

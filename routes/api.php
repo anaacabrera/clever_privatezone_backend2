@@ -64,6 +64,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     //Soporte
     Route::post('soporte/create-soporte', [\App\Http\Controllers\SoporteController::class, 'store']);
+    Route::post('soporte/cerrar-por-fecha', [\App\Http\Controllers\SoporteController::class, 'cerrarAnterioresAFecha']);
 
     //Facturas
     Route::post('/facturas/upload-folder', [FacturaController::class, 'storeMultiple']);

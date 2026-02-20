@@ -21,4 +21,9 @@ class SoporteService
 
         return $soporte;
     }
+
+      public function cerrarSoportesAnterioresAFecha($fecha)
+    {
+        return $this->soporteRepository->cerrarAnterioresAFecha($fecha);
+    }
 }
