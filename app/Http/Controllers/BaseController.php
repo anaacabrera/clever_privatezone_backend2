@@ -125,6 +125,7 @@ class BaseController extends Controller
             }
             Log::info('Archivo guardado');
         }
+
         if ($request->has('ftp')) {
             $basePaths = static::$basePaths;
             $basePath = public_path($basePaths[strtolower($model)]);
@@ -139,7 +140,6 @@ class BaseController extends Controller
             $newFileName = FileHelper::renameFile($model, $entity, $originalName);
             $newFilePath = $basePath . DIRECTORY_SEPARATOR . $newFileName;
 
-            // Si el archivo existe, lo renombra
             if (file_exists($filePath)) {
                 rename($filePath, $newFilePath);
                 $size = filesize($newFilePath);
@@ -150,6 +150,22 @@ class BaseController extends Controller
                 $entity->save();
             } else {
                 Log::warning("Archivo no encontrado en FTP: $filePath");
+            }
+        }
+
+        // Actualizar size de un archivo ya existente reemplazado por FTP (edit)
+        if ($request->has('ftp_update')) {
+            $basePath = public_path(static::$basePaths[strtolower($model)]);
+            $filePath = $basePath . DIRECTORY_SEPARATOR . $entity->archivo;
+
+            if (file_exists($filePath)) {
+                if (Schema::hasColumn($entity->getTable(), 'size')) {
+                    $entity->size = filesize($filePath);
+                }
+                $entity->save();
+                Log::info('Size actualizado por FTP update: ' . $entity->archivo);
+            } else {
+                Log::warning("Archivo no encontrado para ftp_update: $filePath");
             }
         }
     }
