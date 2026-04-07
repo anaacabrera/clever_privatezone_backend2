@@ -17,6 +17,7 @@ class Noticia extends Model
     protected $fillable = [
         'contenido',
         'vistas',
+        'notificar'
     ];
 
     protected static function boot()
@@ -30,6 +31,9 @@ class Noticia extends Model
             // Solo asignar 200 a vistas si no se ha proporcionado un valor
             if (!isset($noticia->vistas)) {
                 $noticia->vistas = 200;
+            }
+            if (is_null($noticia->notificar)) {
+                $noticia->notificar = 0;
             }
         });
     }

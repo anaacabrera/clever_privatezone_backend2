@@ -20,6 +20,7 @@ class NoticiaResource extends JsonResource
             "fecha" => Carbon::createFromFormat('Y-m-d', $this->createdAtDate)->format('d/m/Y'),
             "contenido" => $this->contenido,
             "vistas" => $this->vistas,
+            "notificar" => $this->notificar
         ];
     }
 }
