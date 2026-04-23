@@ -10,9 +10,7 @@ class NovedadObserver
     public function created(Novedad $novedad)
     {
         if ($novedad->notificar) { // Check if notification is enabled
-            $usuarios = \App\Models\Usuario::whereHas('rol', function ($q) {
-                $q->where('nombre', 'User');
-            })->get();
+            $usuarios = $this->obtenerUsuariosNotificables($novedad);
 
             foreach ($usuarios as $usuario) {
                 \App\Models\Notificacion::create([
@@ -33,10 +31,8 @@ class NovedadObserver
         // Solo si el campo 'notificar' ha cambiado
         if ($novedad->isDirty('notificar')) {
             if ($novedad->notificar) {
-                // Si ahora es true, crear notificaciones para todos los usuarios con rol 'User'
-                $usuarios = \App\Models\Usuario::whereHas('rol', function ($q) {
-                    $q->where('nombre', 'User');
-                })->get();
+                // Si ahora es true, crear notificaciones para usuarios de la misma aplicacion que no sean admin
+                $usuarios = $this->obtenerUsuariosNotificables($novedad);
 
                 foreach ($usuarios as $usuario) {
                     \App\Models\Notificacion::firstOrCreate([
@@ -63,5 +59,14 @@ class NovedadObserver
         Notificacion::where('tipo', 'novedad')
                     ->where('referencia_id', $novedad->id)
                     ->delete();
+    }
+
+    private function obtenerUsuariosNotificables(Novedad $novedad)
+    {
+        return \App\Models\Usuario::whereHas('aplicaciones', function ($q) use ($novedad) {
+            $q->where('aplicaciones.id', $novedad->aplicacion_id);
+        })->whereHas('rol', function ($q) {
+            $q->where('nombre', '!=', 'Admin');
+        })->get();
     }
 }
