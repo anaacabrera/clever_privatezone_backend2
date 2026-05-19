@@ -45,30 +45,22 @@ class NoticiaObserver
 
     public function updated(Noticia $noticia)
     {
-        // Solo si el campo 'notificar' ha cambiado
-        if ($noticia->isDirty('notificar')) {
-            if ($noticia->notificar) {
-                // Solo enviar emails, NO crear notificaciones de nuevo
-                $usuarios = \App\Models\Usuario::whereHas('rol', function ($q) {
-                    $q->where('nombre', 'User');
-                })->get();
+        // Solo si notificar pasa a true
+        if ($noticia->isDirty('notificar') && $noticia->notificar) {
+            $usuarios = \App\Models\Usuario::whereHas('rol', function ($q) {
+                $q->where('nombre', 'User');
+            })->get();
 
-                foreach ($usuarios as $usuario) {
-                    try {
-                        if (filter_var($usuario->email, FILTER_VALIDATE_EMAIL)) {
-                            Mail::to($usuario->email)->send(new NuevaNoticiaEmail($noticia, $usuario));
-                        } else {
-                            Log::warning("Email no válido omitido: {$usuario->email}");
-                        }
-                    } catch (\Exception $e) {
-                        Log::error("Error al enviar email a {$usuario->email}: {$e->getMessage()}");
+            foreach ($usuarios as $usuario) {
+                try {
+                    if (filter_var($usuario->email, FILTER_VALIDATE_EMAIL)) {
+                        Mail::to($usuario->email)->send(new NuevaNoticiaEmail($noticia, $usuario));
+                    } else {
+                        Log::warning("Email no válido omitido: {$usuario->email}");
                     }
+                } catch (\Exception $e) {
+                    Log::error("Error al enviar email a {$usuario->email}: {$e->getMessage()}");
                 }
-            } else {
-                // Si ahora es false, eliminar notificaciones
-                Notificacion::where('tipo', 'noticia')
-                    ->where('referencia_id', $noticia->id)
-                    ->delete();
             }
         }
     }
